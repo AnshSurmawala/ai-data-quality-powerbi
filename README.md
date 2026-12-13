@@ -4,11 +4,20 @@ A synthetic end-to-end data quality project for monitoring pipeline reliability.
 The generator creates pipeline metadata, run history, and validation findings that
 can be loaded directly into Power BI.
 
+## Dashboard preview
+
+The preview below is rendered from the generated sample data. Build the interactive
+report in Power BI Desktop using the model instructions below.
+
+![AI Data Quality dashboard preview](images/dashboard.png)
+
 ## Repository layout
 
 ```text
 ai-data-quality-powerbi/
 ├── README.md
+├── images/
+│   └── dashboard.png
 ├── generate_dq_data.py
 ├── data/
 │   ├── dim_pipelines.csv
