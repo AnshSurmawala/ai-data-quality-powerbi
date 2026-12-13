@@ -1,0 +1,6 @@
+PipelineID,PipelineName,Domain,Owner,SourceSystem,TargetSystem,SLAHours,Criticality
+PL-001,Customer Ingestion,Customer,Data Platform,CRM,Lakehouse,4,High
+PL-002,Orders Incremental,Sales,Sales Analytics,ERP,Warehouse,3,Critical
+PL-003,Product Catalog Sync,Product,Commerce,PIM,Lakehouse,6,Medium
+PL-004,Claims Batch,Operations,Claims Team,Core System,Warehouse,8,Critical
+PL-005,Web Events Stream,Digital,Data Platform,Event Hub,Lakehouse,2,High

@@ -1,0 +1,95 @@
+-- Add these measures to the FactPipelineRuns table.
+
+Total Runs =
+COUNTROWS ( FactPipelineRuns )
+
+Successful Runs =
+CALCULATE (
+    [Total Runs],
+    FactPipelineRuns[RunStatus] = "Succeeded"
+)
+
+Failed Runs =
+CALCULATE (
+    [Total Runs],
+    FactPipelineRuns[RunStatus] = "Failed"
+)
+
+Pipeline Success Rate =
+DIVIDE ( [Successful Runs], [Total Runs], 0 )
+
+Pipeline Failure Rate =
+DIVIDE ( [Failed Runs], [Total Runs], 0 )
+
+Warning Runs =
+CALCULATE (
+    [Total Runs],
+    FactPipelineRuns[RunStatus] = "Warning"
+)
+
+Quality Pass Runs =
+CALCULATE (
+    [Total Runs],
+    FactPipelineRuns[QualityStatus] = "Pass"
+)
+
+Quality Pass Rate =
+DIVIDE ( [Quality Pass Runs], [Total Runs], 0 )
+
+Rows Processed =
+SUM ( FactPipelineRuns[RowsProcessed] )
+
+Rows Rejected =
+SUM ( FactPipelineRuns[RowsRejected] )
+
+Rejection Rate =
+DIVIDE ( [Rows Rejected], [Rows Processed], 0 )
+
+Average Runtime Minutes =
+AVERAGE ( FactPipelineRuns[DurationMinutes] )
+
+P95 Runtime Minutes =
+PERCENTILE.INC (
+    FactPipelineRuns[DurationMinutes],
+    0.95
+)
+
+SLA Breaches =
+CALCULATE (
+    [Total Runs],
+    FactPipelineRuns[SLAStatus] = "Breached"
+)
+
+SLA Compliance =
+DIVIDE (
+    [Total Runs] - [SLA Breaches],
+    [Total Runs],
+    0
+)
+
+-- Add these measures to the ValidationLogs table.
+
+Total Validation Findings =
+COUNTROWS ( ValidationLogs )
+
+Affected Records =
+SUM ( ValidationLogs[AffectedRecordCount] )
+
+Critical Findings =
+CALCULATE (
+    [Total Validation Findings],
+    ValidationLogs[Severity] = "Critical"
+)
+
+High Findings =
+CALCULATE (
+    [Total Validation Findings],
+    ValidationLogs[Severity] = "High"
+)
+
+Failed Validation Rate =
+DIVIDE (
+    [Total Validation Findings],
+    [Total Runs],
+    0
+)
