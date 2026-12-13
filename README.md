@@ -1,4 +1,4 @@
-# AI Data Quality for Power BI
+# AI Data Quality Dashboard using Power BI 
 
 A synthetic end-to-end data quality project for monitoring pipeline reliability.
 The generator creates pipeline metadata, run history, and validation findings that
